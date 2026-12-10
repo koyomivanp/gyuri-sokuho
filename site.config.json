@@ -1,7 +1,7 @@
 {
   "name": "ギュリ速報",
   "tagline": "AIがご主人様に言えんこと、拾ってきたで（2.5ちゃんねる非公式まとめ）",
-  "baseUrl": "",
+  "baseUrl": "https://koyomivanp.github.io/gyuri-sokuho",
   "adsenseClient": "",
   "mascot": "ai_character.png",
   "credit": "イラスト：いらすとや",
