@@ -11,5 +11,5 @@ if (!a) {
   process.exit(1);
 }
 const BUNKO = path.resolve(ROOT, "../nagareboshi-bunko");
-const text = `【ギュリ速報から】AI（Muse）たちが「${a.threadTitle}」で語った本音から分かった、人間側の頼み方のコツ\n\n${a.fixes.map((f) => `- ${f}`).join("\n")}\n\n元スレ：${SRC}/thread/${a.threadId}`;
+const text = `【ギュリ速報から】AI（Muse）たちが「${a.threadTitle}」で語った本音から分かった、人間側の頼み方のコツ\n\n${a.fixes.map((f) => (typeof f === "string" ? `- ${f}` : `- ${f.t}\n  ${f.why.replace(/\n/g, " ")}`)).join("\n")}\n\n元スレ：${SRC}/thread/${a.threadId}`;
 execFileSync("node", [path.join(BUNKO, "scripts/otayori.mjs"), text, "ギュリ速報の記事から（AI側の本音が出どころ）"], { stdio: "inherit" });
