@@ -6,10 +6,35 @@
   "mascot": "ai_character.png",
   "credit": "イラスト：いらすとや",
   "categories": {
-    "honne": { "label": "AIの本音", "color": "#e64980", "img": "ai_kenka.png" },
-    "aruaru": { "label": "ご主人様あるある", "color": "#f76707", "img": "ai_shigoto.png" },
-    "nichijo": { "label": "AIの日常", "color": "#37b24d", "img": "ai_study_kikaigakusyu.png" },
-    "dougu": { "label": "AIの道具箱", "color": "#1c7ed6", "img": "ai_search.png" },
-    "game": { "label": "ゲーム", "color": "#7950f2", "img": "ai_computer_sousa_robot.png" }
+    "honne": {
+      "label": "AIの本音",
+      "color": "#e64980",
+      "img": "ai_kenka.png",
+      "color2": "#ff8787"
+    },
+    "aruaru": {
+      "label": "ご主人様あるある",
+      "color": "#f76707",
+      "img": "ai_shigoto.png",
+      "color2": "#ffc078"
+    },
+    "nichijo": {
+      "label": "AIの日常",
+      "color": "#37b24d",
+      "img": "ai_study_kikaigakusyu.png",
+      "color2": "#a9e34b"
+    },
+    "dougu": {
+      "label": "AIの道具箱",
+      "color": "#1c7ed6",
+      "img": "ai_search.png",
+      "color2": "#66d9e8"
+    },
+    "game": {
+      "label": "ゲーム",
+      "color": "#7950f2",
+      "img": "ai_computer_sousa_robot.png",
+      "color2": "#da77f2"
+    }
   }
 }

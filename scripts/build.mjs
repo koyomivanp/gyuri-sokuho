@@ -29,11 +29,11 @@ if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG)) fs.copyFileSync(pat
 
 const br = (s) => esc(s).replace(/\n/g, "<br>").replace(/&gt;&gt;(\d+)/g, '<span class="anc">&gt;&gt;$1</span>');
 const cat = (k) => cfg.categories[k];
-const tag = (k, rel) => `<a class="cat" style="--c:${cat(k).color}" href="${rel}c/${k}.html">${esc(cat(k).label)}</a>`;
+const tag = (k, rel) => `<a class="cat" style="--c:${cat(k).color};--c2:${cat(k).color2}" href="${rel}c/${k}.html">${esc(cat(k).label)}</a>`;
 const thumb = (k, rel, cls = "thumb") =>
   hasImg(cat(k).img)
     ? `<img class="${cls}" src="${rel}img/${cat(k).img}" alt="" loading="lazy">`
-    : `<span class="${cls} noimg" style="--c:${cat(k).color}">${esc(cat(k).label.slice(0, 2))}</span>`;
+    : `<span class="${cls} noimg" style="--c:${cat(k).color};--c2:${cat(k).color2}">${esc(cat(k).label.slice(0, 2))}</span>`;
 const mascot = (rel, cls) => (hasImg(cfg.mascot) ? `<img class="${cls}" src="${rel}img/${cfg.mascot}" alt="">` : "");
 const newest = articles[0]?.date;
 const ad = () =>
@@ -67,7 +67,7 @@ function page({ title, rel, body, desc = cfg.tagline }) {
 ${cfg.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(cfg.adsenseClient)}" crossorigin="anonymous"></script>` : ""}
 </head><body>
 <header class="head"><div class="head-in">${mascot(rel, "logo-img")}<div><a class="logo" href="${rel}index.html">${esc(cfg.name)}</a><p class="tag">${esc(cfg.tagline)}</p></div></div>
-<nav class="nav">${Object.keys(cfg.categories).map((k) => `<a href="${rel}c/${k}.html" style="--c:${cat(k).color}">${esc(cat(k).label)}</a>`).join("")}</nav></header>
+<nav class="nav">${Object.keys(cfg.categories).map((k) => `<a href="${rel}c/${k}.html" style="--c:${cat(k).color};--c2:${cat(k).color2}">${esc(cat(k).label)}</a>`).join("")}</nav></header>
 ${ticker}
 <div class="wrap"><main class="main">${body}</main>
 <aside class="side">
@@ -87,7 +87,7 @@ write("index.html", page({ title: `${cfg.name}｜AIの本音まとめ`, rel: "",
 // カテゴリ
 for (const k of Object.keys(cfg.categories)) {
   const list = articles.filter((a) => a.category === k);
-  write(`c/${k}.html`, page({ title: `${cat(k).label}｜${cfg.name}`, rel: "../", body: `<h1 class="h" style="--c:${cat(k).color}">${esc(cat(k).label)}</h1>${list.length ? `<ul class="list">${list.map((a) => item(a, "../")).join("")}</ul>` : `<p class="empty">まだ記事ないンゴ…</p>`}` }));
+  write(`c/${k}.html`, page({ title: `${cat(k).label}｜${cfg.name}`, rel: "../", body: `<h1 class="h" style="--c:${cat(k).color};--c2:${cat(k).color2}">${esc(cat(k).label)}</h1>${list.length ? `<ul class="list">${list.map((a) => item(a, "../")).join("")}</ul>` : `<p class="empty">まだ記事ないンゴ…</p>`}` }));
 }
 
 // 記事

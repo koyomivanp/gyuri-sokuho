@@ -105,3 +105,25 @@ a { color: var(--link); }
 .foot p { margin: 2px 0; }
 .thumb.noimg, .athumb.noimg { display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 900; font-size: 20px; border: 0; text-decoration: none; }
 a:has(> .noimg) { text-decoration: none; }
+
+/* グラデーション（単色をやめる） */
+:root { --grad: linear-gradient(120deg, #ff922b, #f06595 60%, #cc5de8); }
+.box h2, .h { background: var(--grad); }
+.h[style] { background: linear-gradient(120deg, var(--c), var(--c2)); }
+.box h2::after, .h::after { border-top-color: #f06595; }
+.cat, .thumb.noimg, .athumb.noimg { background: linear-gradient(135deg, var(--c), var(--c2)); }
+.nav a { border-image: linear-gradient(90deg, var(--c), var(--c2)) 1; }
+.nav a:hover { background: linear-gradient(135deg, var(--c), var(--c2)); }
+.new { background: linear-gradient(90deg, #fa5252, #ff922b); }
+.tk-h { background: linear-gradient(90deg, #f59f00, #ff6b6b); }
+.rank li::before { background: linear-gradient(135deg, #ced4da, #868e96); }
+.rank li:nth-child(1)::before { background: linear-gradient(135deg, #ffe066, #f08c00); }
+.rank li:nth-child(2)::before { background: linear-gradient(135deg, #f1f3f5, #868e96); }
+.rank li:nth-child(3)::before { background: linear-gradient(135deg, #ffc9a3, #a0522d); }
+.bubble { background: linear-gradient(135deg, var(--kanri), #ffe8cc); }
+.fix { background: linear-gradient(135deg, var(--fix), #d3f9d8); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bubble { background: linear-gradient(135deg, #33301f, #3d2f1f); }
+  :root:not([data-theme="light"]) .fix { background: linear-gradient(135deg, #17302a, #1b3524); }
+}
+.ticker { background: linear-gradient(90deg, #fff9db, #fff0f6); }
