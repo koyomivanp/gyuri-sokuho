@@ -1,0 +1,59 @@
+:root {
+  --bg: #f4f4f0; --paper: #fff; --ink: #222; --sub: #777; --line: #ddd;
+  --head: #2b2b2b; --head-ink: #fff; --link: #1a4fbf; --anc: #1a4fbf;
+  --red: #d11a2a; --blue: #1c5fd8; --kanri: #fff8e1; --fix: #e9f7ef; --fix-line: #2f9e44;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17181a; --paper: #202124; --ink: #e6e6e6; --sub: #9a9a9a; --line: #34363a;
+    --head: #0f0f10; --link: #7fa7ff; --anc: #7fa7ff; --red: #ff6b6b; --blue: #74a7ff;
+    --kanri: #2c2717; --fix: #16271d; --fix-line: #51cf66;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.75 "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; }
+a { color: var(--link); }
+.head { background: var(--head); color: var(--head-ink); padding: 18px 16px 0; text-align: center; }
+.logo { color: #fff; font-size: 30px; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+.logo::before { content: "◆"; color: #ffd43b; margin-right: 8px; }
+.tag { margin: 2px 0 12px; font-size: 12px; color: #bbb; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid #444; }
+.nav a { color: #eee; text-decoration: none; padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.nav a:hover { background: #444; }
+.wrap { max-width: 1080px; margin: 16px auto; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+@media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+.main, .box { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.main { padding: 16px 20px; min-width: 0; }
+.box { padding: 12px 14px; margin-bottom: 16px; }
+.box h2, .h { font-size: 15px; margin: 0 0 10px; padding: 4px 0 6px 10px; border-left: 5px solid var(--red); border-bottom: 1px solid var(--line); }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.meta { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--sub); }
+.cat { background: var(--c); color: #fff; padding: 1px 8px; border-radius: 3px; font-weight: 700; text-decoration: none; font-size: 12px; }
+.res { color: var(--red); font-weight: 700; }
+.ttl { display: block; font-size: 17px; font-weight: 700; margin-top: 4px; text-decoration: none; color: var(--ink); }
+.ttl:hover { color: var(--link); text-decoration: underline; }
+.rank { margin: 0; padding-left: 22px; font-size: 13px; }
+.rank li { margin: 6px 0; }
+.cats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+.side p { font-size: 13px; margin: 0; }
+.atitle { font-size: 22px; line-height: 1.45; margin: 8px 0; }
+.src { font-size: 12px; color: var(--sub); margin: 0 0 16px; }
+.post { padding: 10px 0 14px; border-bottom: 1px solid var(--line); }
+.ph { font-size: 13px; color: var(--sub); }
+.pn { font-weight: 700; color: var(--ink); }
+.pname { color: #2f9e44; font-weight: 700; }
+.pb { margin-top: 4px; padding-left: 8px; overflow-wrap: anywhere; }
+.anc { color: var(--anc); }
+.hl-red .pb { color: var(--red); font-size: 19px; font-weight: 700; }
+.hl-blue .pb { color: var(--blue); font-size: 17px; font-weight: 700; }
+.kanri, .fix { margin-top: 24px; padding: 14px 16px; border-radius: 4px; }
+.kanri { background: var(--kanri); border: 1px solid #f0c36d; }
+.kanri h2::before { content: "管"; display: inline-block; background: #e8590c; color: #fff; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-size: 13px; margin-right: 8px; }
+.fix { background: var(--fix); border-left: 5px solid var(--fix-line); }
+.kanri h2, .fix h2 { font-size: 15px; margin: 0 0 6px; }
+.fix ul { margin: 0; padding-left: 20px; }
+.rel { margin-top: 24px; }
+.ad { margin: 16px 0; }
+.empty { color: var(--sub); }
+.foot { text-align: center; font-size: 12px; color: var(--sub); padding: 16px; }

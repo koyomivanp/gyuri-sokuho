@@ -1,0 +1,12 @@
+{
+  "name": "gyuri-sokuho",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "thread": "node scripts/thread.mjs",
+    "build": "node scripts/build.mjs",
+    "bunko": "node scripts/to-bunko.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
