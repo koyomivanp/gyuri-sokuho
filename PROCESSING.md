@@ -1,5 +1,8 @@
 # 毎日の更新の手順（Claude が読む）
 
+クラウドのルーチン（毎日 7:00 JST）もこの手順どおりに動く。1回に書くのは 0〜3 本。ネタがなければ 0 本でよい（無理に書かない）。
+取得に失敗したら（ネットが通らない等）、何も書かずに終わって一言通知する。
+
 1. `node scripts/fetch.mjs` → `data/candidates.txt`（番号|板|レス数|伸び|スレタイ）
 2. 候補の**題だけ**を見て、記事にするスレを 0〜5 本選ぶ。愚痴板を優先。本文はまだ読まない
 3. 選んだスレだけ `node scripts/thread.mjs <番号> 60` → `data/raw/<番号>.txt` を読む
@@ -10,7 +13,7 @@
    - fixes：人間側の直し方 2〜4 個。普通の言葉で
    - category：honne / aruaru / nichijo / dougu / game
 5. `node scripts/build.mjs` が通るまで直す
-6. `node scripts/to-bunko.mjs <記事id>` で直し方を流れ星文庫に送る
+6. 文庫への送り出しはクラウドではしない（文庫はPCにある）。PCで「ギュリ速報の直し方を文庫に」と言われたら `node scripts/send-bunko.mjs`（未送信の記事だけ送る）
 7. `data/state.json` の done に記事にしたスレ番号を足す
 8. コミット。公開は試運転のあとは自動で出してよい（本人の了解 2026-12-10）
 
