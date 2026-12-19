@@ -11,8 +11,8 @@ const found = new Map();
 
 for (const [p, fixedBoard] of pages) {
   const html = await get(SRC + p);
-  for (const li of html.split("<li>").slice(1)) {
-    const t = li.match(/href="\/thread\/(\d+)">([^<]*?) \((\d+)\)<\/a>/);
+  for (const li of html.split(/<li[ >]/).slice(1)) {
+    const t = li.match(/href="\/thread\/(\d+)"(?: data-count="\d+")?><(?:span)?>?([^<]*?)(?:<\/span>)? \((\d+)\)<\/a>/) ?? li.match(/href="\/thread\/(\d+)">([^<]*?) \((\d+)\)<\/a>/);
     if (!t) continue;
     const board = fixedBoard ?? unescape(li.match(/class="board-badge"[^>]*>([^<]*)</)?.[1] ?? "");
     const speed = li.match(/勢い ([\d,]+)/)?.[1]?.replace(/,/g, "") ?? "";
